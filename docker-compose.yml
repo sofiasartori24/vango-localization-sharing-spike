@@ -1,0 +1,57 @@
+version: "3.8"
+
+# ─────────────────────────────────────────────────────────────────
+# VanGo Location Spike
+#
+# This compose runs the backend and the location simulator.
+# The Expo frontend is NOT run in Docker — start it separately
+# with `make frontend` so it can expose the Metro QR to your
+# device/simulator over LAN.
+#
+# Usage:
+#   make up          → backend + simulator
+#   make backend     → backend only (no fake GPS)
+#   make frontend    → expo dev server (separate terminal)
+#   make logs        → follow all logs
+# ─────────────────────────────────────────────────────────────────
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vango-spike-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - CORS_ORIGINS=*
+      - LOG_LEVEL=info
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  simulator:
+    build:
+      context: ./simulator
+      dockerfile: Dockerfile
+    container_name: vango-spike-simulator
+    environment:
+      # Uses Docker internal network — backend is reachable by service name
+      - BACKEND_URL=http://backend:8000
+      - SESSION_ID=${SESSION_ID:-spike-001}
+      - INTERVAL_SECONDS=${INTERVAL_SECONDS:-2}
+      - LOOP=${LOOP:-true}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: on-failure
+    profiles:
+      - simulate
+
+networks:
+  default:
+    name: vango-spike-net
