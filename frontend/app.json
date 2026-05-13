@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "VanGo Location Spike",
+    "slug": "vango-location-spike",
+    "version": "1.0.0",
+    "scheme": "vangospike",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.vango.locationspike",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "VanGo needs your location to share it with followers in real time.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "VanGo needs your location in the background to continue sharing while the app is minimized.",
+        "NSLocationAlwaysUsageDescription": "VanGo needs your location in the background to continue sharing while the app is minimized.",
+        "UIBackgroundModes": ["location", "fetch"]
+      }
+    },
+
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.vango.locationspike",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "VanGo needs your location to share it with followers, even in the background.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ]
+    ],
+
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
